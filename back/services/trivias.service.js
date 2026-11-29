@@ -38,7 +38,7 @@ function validar(datos) {
         throw errorCon(400, "Each question needs the text, the correct answer and 3 incorrect answers")
     }
 
-    return { category: category.trim(), preguntas: preguntas }
+    return { category: category.trim(), questions: preguntas }
 }
 
 
