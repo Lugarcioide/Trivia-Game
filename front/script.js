@@ -1,6 +1,6 @@
-import { guardarPreguntas, rellenarPreguntas } from './otdb/main.js';
+import { startTrivia } from './otdb/main.js';
 import { showPantalla } from './otdb/router.js';
-import { PANTALLA_JUEGO, PANTALLA_JUEGO2, PANTALLA_PROFILE, PANTALLA_SIGNUP } from './otdb/router.js';
+import { PANTALLA_PROFILE, PANTALLA_SIGNUP } from './otdb/router.js';
 
 const BASE_URL = "https://trivia-game-o3cf.onrender.com"
 
@@ -485,8 +485,8 @@ btnNo.addEventListener("click", () => {
 
 btnSi.addEventListener("click", () => {
     popup.hidden = true
-    startTrivia(triviaElegida)  // TODO
-     showPantalla(PANTALLA_JUEGO)
+    startTrivia(triviaElegida.question)
+    triviaElegida = null
 })
 
 btnNo2.addEventListener("click", () => {
@@ -629,10 +629,3 @@ if (obtenerToken() && usuarioGuardado) {
 }
 
 cargarTodo()
-
-function startTrivia(trivia) {
-    showPantalla(UnJugador ? PANTALLA_JUEGO : PANTALLA_JUEGO2);
-    guardarPreguntas(trivia.results);
-    indicePregunta = 0;
-    rellenarPreguntas();
-}

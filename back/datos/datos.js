@@ -1,4 +1,4 @@
-export const juego = {
+/* export const juego = {
   usuarios: [
     { id: 1, username: "lugarcioide", password: "1234", foto: "img/lugarcioide.png" },
     { id: 2, username: "juanfran", password: "1234", foto: "img/kermit.png" },
@@ -80,4 +80,4 @@ export const juego = {
       ]
     },
   ]
-}
+} */

@@ -144,6 +144,13 @@ export function rellenarPreguntas() {
     return true;
 }
 
+export function startTrivia(preguntas) {
+    reiniciarJuego();
+    guardarPreguntas(preguntas);
+    showPantalla(UnJugador ? PANTALLA_JUEGO : PANTALLA_JUEGO2);
+    rellenarPreguntas();
+}
+
 function confirmarRespuesta() {
     if (UnJugador) {
         const marcada0 = contenedorResp0.querySelector("input:checked");
