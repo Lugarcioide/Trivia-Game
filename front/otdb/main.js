@@ -241,22 +241,20 @@ btnGWW.addEventListener('click', async () => {
 })
 
 btnIrLogin.addEventListener('click', () => {
-    if (localStorage.getItem('usuario') === null) {
         showPantalla(PANTALLA_LOGIN);
-    }
 })
 
 btnIrRegistro.addEventListener('click', () => {
     showPantalla(PANTALLA_SIGNUP);
 })
 
-btnRegistro.addEventListener('click', () => {
+/* btnRegistro.addEventListener('click', () => {
     showPantalla(PANTALLA_PROFILE);
-})
+}) */
 
-btnLogin.addEventListener('click', () => {
+/* btnLogin.addEventListener('click', () => {
     showPantalla(PANTALLA_PROFILE);
-})
+}) */
 
 btnMyCollection.addEventListener('click', () => {
     showPantalla(PANTALLA_YOUR_COLLECTION);

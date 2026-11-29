@@ -226,6 +226,7 @@ formRegistro.addEventListener("submit", async (evento) => {
         pRegistroMensaje.textContent = `Account created! Welcome, ${usuario.username}`
         pLoginMensaje.textContent = ""
         mostrarUsuario(usuario)
+        showPantalla(PANTALLA_PROFILE)
         await cargarTodo()
     } catch (error) {
         pRegistroMensaje.textContent = error.message
@@ -251,6 +252,7 @@ formLogin.addEventListener("submit", async (evento) => {
         pLoginMensaje.textContent = `Welcome, ${usuario.username}!`
         pRegistroMensaje.textContent = ""
         mostrarUsuario(usuario)
+        showPantalla(PANTALLA_PROFILE)
         await cargarTodo()
     } catch (error) {
         pLoginMensaje.textContent = error.message
