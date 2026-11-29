@@ -2,7 +2,7 @@ import { cargarCategorias, pedirPreguntas } from './api.js';
 import { llenarSelect, mostrarError, decodificar, mostrarPregunta, mostrarResultados, crearEstrellas, ajustarEscala } from './ui.js';
 import { showPantalla } from './router.js';
 import { PANTALLA_INICIAL, PANTALLA_JUGADORES, PANTALLA_CONFIG, PANTALLA_JUEGO, PANTALLA_JUEGO2, PANTALLA_FINAL } from './router.js';
-import{cargarTabla} from '../script.js'
+import { cargarTabla } from '../script.js'
 import { PANTALLA_SIGNUP, PANTALLA_LOGIN, PANTALLA_PROFILE, PANTALLA_YOUR_COLLECTION, PANTALLA_CREATOR, PANTALLA_NAME_TRIVIA, PANTALLA_USERS_CREATIONS } from './router.js';
 
 const ROUNDS = document.querySelector("#rounds");
@@ -23,14 +23,14 @@ const btnLogin = document.querySelector("#btnLogin");
 const btnIrRegistro = document.querySelector("#irARegistro");
 const btnMyCollection = document.querySelector("#MenuCollection");
 const btnCollectionGB = document.querySelector("#ColeccionGoBack");
-const btnCreate= document.querySelector("#MenuCreate");
+const btnCreate = document.querySelector("#MenuCreate");
 const btnCreateGB = document.querySelector("#CreatorGoBack");
 const btnNameTrivia = document.querySelector("#CreatorContinue");
 const btnNameGB = document.querySelector("#NombreGoBack");
 const btnConfirmName = document.querySelector("#CreatorSave");
 const btnPlayP = document.querySelector("#MenuPlay");
 const btnGBUC = document.querySelector("#GoBackUsersCreations");
-const btnMACACOC= document.querySelector("#btnmacacoconfig");
+const btnMACACOC = document.querySelector("#btnmacacoconfig");
 
 
 let preguntasGuardadas = [];
@@ -204,91 +204,103 @@ JUG2.addEventListener('click', (e) => {
     showPantalla(PANTALLA_CONFIG);
 })
 
-btnMACACO.addEventListener('click', () => {
-    let isLoggedIn = localStorage.getItem('usuario') !== null 
-                  && localStorage.getItem('token') !== null 
-                  ? 'true' : 'false';
-    if (isLoggedIn === 'true') {
+[btnMACACO, btnMACACOC].forEach(btn => {
+    btn.addEventListener('click', () => {
+        let isLoggedIn = localStorage.getItem('usuario') !== null
+            && localStorage.getItem('token') !== null
+            ? 'true' : 'false';
+        if (isLoggedIn === 'true') {
+            showPantalla(PANTALLA_PROFILE);
+        } else {
+            showPantalla(PANTALLA_SIGNUP)
+        }
+    })
+})
+
+    /* btnMACACO,btnMACACOC.addEventListener('click', () => {
+        let isLoggedIn = localStorage.getItem('usuario') !== null 
+                      && localStorage.getItem('token') !== null 
+                      ? 'true' : 'false';
+        if (isLoggedIn === 'true') {
+            showPantalla(PANTALLA_PROFILE);
+        } else {
+            showPantalla(PANTALLA_SIGNUP)
+        }
+    }) */
+
+    btnGWW.addEventListener('click', async () => {
+        showPantalla(PANTALLA_USERS_CREATIONS);
+    })
+
+    btnIrLogin.addEventListener('click', () => {
+        showPantalla(PANTALLA_LOGIN);
+    })
+
+    btnIrRegistro.addEventListener('click', () => {
+        showPantalla(PANTALLA_SIGNUP);
+    })
+
+    btnRegistro.addEventListener('click', () => {
         showPantalla(PANTALLA_PROFILE);
-    } else {
-        showPantalla(PANTALLA_SIGNUP)
+    })
+
+    btnLogin.addEventListener('click', () => {
+        showPantalla(PANTALLA_PROFILE);
+    })
+
+    btnMyCollection.addEventListener('click', () => {
+        showPantalla(PANTALLA_YOUR_COLLECTION);
+    })
+
+    btnCollectionGB.addEventListener('click', () => {
+        showPantalla(PANTALLA_PROFILE);
+    })
+
+    btnCreate.addEventListener('click', () => {
+        showPantalla(PANTALLA_CREATOR);
+    })
+
+    btnCreateGB.addEventListener('click', () => {
+        showPantalla(PANTALLA_PROFILE);
+    })
+
+    btnNameTrivia.addEventListener('click', () => {
+        showPantalla(PANTALLA_NAME_TRIVIA);
+    })
+
+    btnNameGB.addEventListener('click', () => {
+        showPantalla(PANTALLA_CREATOR);
+    })
+
+    btnConfirmName.addEventListener('click', () => {
+        showPantalla(PANTALLA_YOUR_COLLECTION);
+    })
+
+    btnPlayP.addEventListener('click', () => {
+        showPantalla(PANTALLA_JUGADORES);
+    })
+
+    btnGBUC.addEventListener('click', () => {
+        showPantalla(PANTALLA_CONFIG);
+    })
+
+
+    //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
+    function reiniciarJuego() {
+        indicePregunta = 0;
+        contador0 = 0;
+        contador1 = 0;
+        contador2 = 0;
     }
-})
 
-btnGWW.addEventListener('click', async () => {
-    showPantalla(PANTALLA_USERS_CREATIONS);
-})
+    btnRESTART.addEventListener('click', () => {
+        reiniciarJuego();
+        showPantalla(PANTALLA_CONFIG);
+    })
 
-btnIrLogin.addEventListener('click', () => {
-    showPantalla(PANTALLA_LOGIN);
-})
+    btnMENU.addEventListener('click', () => {
+        reiniciarJuego();
+        showPantalla(PANTALLA_INICIAL);
+    })
 
-btnIrRegistro.addEventListener('click', () => {
-    showPantalla(PANTALLA_SIGNUP);
-})
-
-btnRegistro.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-})
-
-btnLogin.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-})
-
-btnMyCollection.addEventListener('click', () => {
-    showPantalla(PANTALLA_YOUR_COLLECTION);
-})
-
-btnCollectionGB.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-})
-
-btnCreate.addEventListener('click', () => {
-    showPantalla(PANTALLA_CREATOR);
-})
-
-btnCreateGB.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-})
-
-btnNameTrivia.addEventListener('click', () => {
-    showPantalla(PANTALLA_NAME_TRIVIA);
-})
-
-btnNameGB.addEventListener('click', () => {
-    showPantalla(PANTALLA_CREATOR);
-})
-
-btnConfirmName.addEventListener('click', () => {
-    showPantalla(PANTALLA_YOUR_COLLECTION);
-})
-
-btnPlayP.addEventListener('click', () => {
-    showPantalla(PANTALLA_JUGADORES);
-})
-
-btnGBUC.addEventListener('click', () => {
-    showPantalla(PANTALLA_CONFIG);
-})
-
-btnMACACOC.a
-
-//* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
-function reiniciarJuego() {
-    indicePregunta = 0;
-    contador0 = 0;
-    contador1 = 0;
-    contador2 = 0;
-}
-
-btnRESTART.addEventListener('click', () => {
-    reiniciarJuego();
-    showPantalla(PANTALLA_CONFIG);
-})
-
-btnMENU.addEventListener('click', () => {
-    reiniciarJuego();
     showPantalla(PANTALLA_INICIAL);
-})
-
-showPantalla(PANTALLA_INICIAL);
