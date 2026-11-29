@@ -233,28 +233,18 @@ btnGBSU.addEventListener('click', () => {
     showPantalla(pantallaAnterior);
 })
 
-
-
 btnGWW.addEventListener('click', async () => {
     showPantalla(PANTALLA_USERS_CREATIONS);
-
+    cargarTabla();
 })
 
 btnIrLogin.addEventListener('click', () => {
-        showPantalla(PANTALLA_LOGIN);
+    showPantalla(PANTALLA_LOGIN);
 })
 
 btnIrRegistro.addEventListener('click', () => {
     showPantalla(PANTALLA_SIGNUP);
 })
-
-/* btnRegistro.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-}) */
-
-/* btnLogin.addEventListener('click', () => {
-    showPantalla(PANTALLA_PROFILE);
-}) */
 
 btnMyCollection.addEventListener('click', () => {
     showPantalla(PANTALLA_YOUR_COLLECTION);
