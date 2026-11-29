@@ -218,9 +218,12 @@ function ifLogged() {
     }
 }
 
-btnMACACO.addEventListener('click', ifLogged, async () => {
+btnMACACO.addEventListener('click', ifLogged);
+btnMACACO.addEventListener('click', () => {
     pantallaAnterior = PANTALLA_JUGADORES;
-});
+})
+
+
 
 btnGBSU.addEventListener('click', () => {
     showPantalla(pantallaAnterior);
