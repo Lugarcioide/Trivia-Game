@@ -485,7 +485,6 @@ btnNo.addEventListener("click", () => {
 
 btnSi.addEventListener("click", () => {
     popup.hidden = true
-    startTrivia(triviaElegida)  // TODO
      showPantalla(PANTALLA_JUEGO)
 })
 
