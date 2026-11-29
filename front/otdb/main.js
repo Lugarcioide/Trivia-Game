@@ -285,6 +285,8 @@ btnMACACOC.addEventListener('click', ifLogged);
         showPantalla(PANTALLA_CONFIG);
     })
 
+    
+
 
     //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
     function reiniciarJuego() {
