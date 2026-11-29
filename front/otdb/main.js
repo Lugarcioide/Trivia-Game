@@ -31,6 +31,7 @@ const btnConfirmName = document.querySelector("#CreatorSave");
 const btnPlayP = document.querySelector("#MenuPlay");
 const btnGBUC = document.querySelector("#GoBackUsersCreations");
 const btnMACACOC = document.querySelector("#btnmacacoconfig");
+const btnGBSU = document.querySelector("#GoBackSignup");
 
 
 let preguntasGuardadas = [];
@@ -41,6 +42,8 @@ let indicePregunta = 0;
 let contador0 = 0;
 let contador1 = 0;
 let contador2 = 0;
+
+let pantallaAnterior;
 
 //*-------------------- Pantalla de 1 Jugador --------------------
 const preg0 = document.querySelector("#question0");
@@ -215,22 +218,19 @@ function ifLogged() {
     }
 }
 
-btnMACACO.addEventListener('click', ifLogged);
-btnMACACOC.addEventListener('click', ifLogged);
+btnMACACO.addEventListener('click', ifLogged, async () => {
+    pantallaAnterior = PANTALLA_INICIO;
+});
 
-    /* btnMACACO,btnMACACOC.addEventListener('click', () => {
-        let isLoggedIn = localStorage.getItem('usuario') !== null 
-                      && localStorage.getItem('token') !== null 
-                      /* ? 'true' : 'false'; */
-        /* if (isLoggedIn === 'true') {
-            showPantalla(PANTALLA_PROFILE);
-        } else {
-            showPantalla(PANTALLA_SIGNUP)
-        }
-    }) */
+btnGBSU.addEventListener('click', () => {
+    showPantalla(pantallaAnterior);
+})
+
+btnMACACOC.addEventListener('click', ifLogged);
 
     btnGWW.addEventListener('click', async () => {
         showPantalla(PANTALLA_USERS_CREATIONS);
+        
     })
 
     btnIrLogin.addEventListener('click', () => {
@@ -284,8 +284,6 @@ btnMACACOC.addEventListener('click', ifLogged);
     btnGBUC.addEventListener('click', () => {
         showPantalla(PANTALLA_CONFIG);
     })
-
-    
 
 
     //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
