@@ -204,24 +204,25 @@ JUG2.addEventListener('click', (e) => {
     showPantalla(PANTALLA_CONFIG);
 })
 
-[btnMACACO, btnMACACOC].forEach(btn => {
-    btn.addEventListener('click', () => {
-        let isLoggedIn = localStorage.getItem('usuario') !== null
-            && localStorage.getItem('token') !== null
-            ? 'true' : 'false';
-        if (isLoggedIn === 'true') {
-            showPantalla(PANTALLA_PROFILE);
-        } else {
-            showPantalla(PANTALLA_SIGNUP)
-        }
-    })
-})
+function ifLogged() {
+    const isLoggedIn = localStorage.getItem('usuario') !== null
+                    && localStorage.getItem('token') !== null;
+
+    if (isLoggedIn) {
+        showPantalla(PANTALLA_PROFILE);
+    } else {
+        showPantalla(PANTALLA_SIGNUP);
+    }
+}
+
+btnMACACO.addEventListener('click', ifLogged);
+btnMACACOC.addEventListener('click', ifLogged);
 
     /* btnMACACO,btnMACACOC.addEventListener('click', () => {
         let isLoggedIn = localStorage.getItem('usuario') !== null 
                       && localStorage.getItem('token') !== null 
-                      ? 'true' : 'false';
-        if (isLoggedIn === 'true') {
+                      /* ? 'true' : 'false'; */
+        /* if (isLoggedIn === 'true') {
             showPantalla(PANTALLA_PROFILE);
         } else {
             showPantalla(PANTALLA_SIGNUP)
