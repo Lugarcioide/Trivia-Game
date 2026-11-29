@@ -28,7 +28,7 @@ const btnCreateGB = document.querySelector("#CreatorGoBack");
 const btnNameTrivia = document.querySelector("#CreatorContinue");
 const btnNameGB = document.querySelector("#NombreGoBack");
 const btnConfirmName = document.querySelector("#CreatorSave");
-
+const btnPlayP = document.querySelector("#MenuPlay");
 
 
 
@@ -227,7 +227,7 @@ btnIrRegistro.addEventListener('click', () => {
 })
 
 btnRegistro.addEventListener('click', () => {
-    showPantalla(PANTALLA_SIGNUP);
+    showPantalla(PANTALLA_PROFILE);
 })
 
 btnLogin.addEventListener('click', () => {
@@ -262,6 +262,9 @@ btnConfirmName.addEventListener('click', () => {
     showPantalla(PANTALLA_YOUR_COLLECTION);
 })
 
+btnPlayP.addEventListener('click', () => {
+    showPantalla(PANTALLA_CONFIG);
+})
 
 
 //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
