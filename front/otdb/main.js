@@ -263,7 +263,7 @@ btnConfirmName.addEventListener('click', () => {
 })
 
 btnPlayP.addEventListener('click', () => {
-    showPantalla(PANTALLA_CONFIG);
+    showPantalla(PANTALLA_JUGADORES);
 })
 
 
