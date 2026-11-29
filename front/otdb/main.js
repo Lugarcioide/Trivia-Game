@@ -224,12 +224,16 @@ btnMACACO.addEventListener('click', () => {
 })
 
 
+btnMACACOC.addEventListener('click', ifLogged);
+btnMACACOC.addEventListener('click', () => {
+    pantallaAnterior = PANTALLA_CONFIG;
+})
 
 btnGBSU.addEventListener('click', () => {
     showPantalla(pantallaAnterior);
 })
 
-btnMACACOC.addEventListener('click', ifLogged);
+
 
     btnGWW.addEventListener('click', async () => {
         showPantalla(PANTALLA_USERS_CREATIONS);
