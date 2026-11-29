@@ -24,8 +24,12 @@ function obtenerUsuarioActual() {
 const btnCerrarSesion = document.querySelector("#btnLogOut")
 btnCerrarSesion.addEventListener("click", () => {
     cerrarSesion()
+    mostrarUsuario(null)
+    pLoginMensaje.textContent = ""
+    pMenuMensaje.textContent = ""
+    cargarTodo()
     showPantalla(PANTALLA_SIGNUP)
-    })
+})
 
 function cerrarSesion() {
     localStorage.removeItem("token")
@@ -619,7 +623,7 @@ if (obtenerToken() && usuarioGuardado) {
             guardarSesion(obtenerToken(), usuario)
             mostrarUsuario(usuario)
         })
-        .catch(() => {})
+        .catch(() => { })
 }
 
 cargarTodo()
