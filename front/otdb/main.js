@@ -271,11 +271,7 @@ btnGBUC.addEventListener('click', () => {
     showPantalla(PANTALLA_CONFIG);
 })
 
-btnMACACOC.addEventListener('click', () => {
-    showPantalla(PANTALLA_SIGNUP);
-})
-
-
+btnMACACOC.
 
 //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
 function reiniciarJuego() {
