@@ -30,7 +30,7 @@ const btnNameGB = document.querySelector("#NombreGoBack");
 const btnConfirmName = document.querySelector("#CreatorSave");
 const btnPlayP = document.querySelector("#MenuPlay");
 const btnGBUC = document.querySelector("#GoBackUsersCreations");
-
+const btnMACACOC= document.querySelector("#btnmacacoconfig");
 
 
 let preguntasGuardadas = [];
@@ -269,6 +269,10 @@ btnPlayP.addEventListener('click', () => {
 
 btnGBUC.addEventListener('click', () => {
     showPantalla(PANTALLA_CONFIG);
+})
+
+btnMACACOC.addEventListener('click', () => {
+    showPantalla(PANTALLA_SIGNUP);
 })
 
 //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
