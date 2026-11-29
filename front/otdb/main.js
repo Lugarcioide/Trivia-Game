@@ -209,7 +209,7 @@ JUG2.addEventListener('click', (e) => {
 
 function ifLogged() {
     const isLoggedIn = localStorage.getItem('usuario') !== null
-                    && localStorage.getItem('token') !== null;
+        && localStorage.getItem('token') !== null;
 
     if (isLoggedIn) {
         showPantalla(PANTALLA_PROFILE);
@@ -235,80 +235,82 @@ btnGBSU.addEventListener('click', () => {
 
 
 
-    btnGWW.addEventListener('click', async () => {
-        showPantalla(PANTALLA_USERS_CREATIONS);
-        
-    })
+btnGWW.addEventListener('click', async () => {
+    showPantalla(PANTALLA_USERS_CREATIONS);
 
-    btnIrLogin.addEventListener('click', () => {
+})
+
+btnIrLogin.addEventListener('click', () => {
+    if (localStorage.getItem('usuario') === null) {
         showPantalla(PANTALLA_LOGIN);
-    })
-
-    btnIrRegistro.addEventListener('click', () => {
-        showPantalla(PANTALLA_SIGNUP);
-    })
-
-    btnRegistro.addEventListener('click', () => {
-        showPantalla(PANTALLA_PROFILE);
-    })
-
-    btnLogin.addEventListener('click', () => {
-        showPantalla(PANTALLA_PROFILE);
-    })
-
-    btnMyCollection.addEventListener('click', () => {
-        showPantalla(PANTALLA_YOUR_COLLECTION);
-    })
-
-    btnCollectionGB.addEventListener('click', () => {
-        showPantalla(PANTALLA_PROFILE);
-    })
-
-    btnCreate.addEventListener('click', () => {
-        showPantalla(PANTALLA_CREATOR);
-    })
-
-    btnCreateGB.addEventListener('click', () => {
-        showPantalla(PANTALLA_PROFILE);
-    })
-
-    btnNameTrivia.addEventListener('click', () => {
-        showPantalla(PANTALLA_NAME_TRIVIA);
-    })
-
-    btnNameGB.addEventListener('click', () => {
-        showPantalla(PANTALLA_CREATOR);
-    })
-
-    btnConfirmName.addEventListener('click', () => {
-        showPantalla(PANTALLA_YOUR_COLLECTION);
-    })
-
-    btnPlayP.addEventListener('click', () => {
-        showPantalla(PANTALLA_JUGADORES);
-    })
-
-    btnGBUC.addEventListener('click', () => {
-        showPantalla(PANTALLA_CONFIG);
-    })
-
-
-    //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
-    function reiniciarJuego() {
-        indicePregunta = 0;
-        contador0 = 0;
-        contador1 = 0;
-        contador2 = 0;
     }
+})
 
-    btnRESTART.addEventListener('click', () => {
-        reiniciarJuego();
-        showPantalla(PANTALLA_CONFIG);
-    })
+btnIrRegistro.addEventListener('click', () => {
+    showPantalla(PANTALLA_SIGNUP);
+})
 
-    btnMENU.addEventListener('click', () => {
-        reiniciarJuego();
-        showPantalla(PANTALLA_INICIAL);
-    })
+btnRegistro.addEventListener('click', () => {
+    showPantalla(PANTALLA_PROFILE);
+})
 
+btnLogin.addEventListener('click', () => {
+    showPantalla(PANTALLA_PROFILE);
+})
+
+btnMyCollection.addEventListener('click', () => {
+    showPantalla(PANTALLA_YOUR_COLLECTION);
+})
+
+btnCollectionGB.addEventListener('click', () => {
+    showPantalla(PANTALLA_PROFILE);
+})
+
+btnCreate.addEventListener('click', () => {
+    showPantalla(PANTALLA_CREATOR);
+})
+
+btnCreateGB.addEventListener('click', () => {
+    showPantalla(PANTALLA_PROFILE);
+})
+
+btnNameTrivia.addEventListener('click', () => {
+    showPantalla(PANTALLA_NAME_TRIVIA);
+})
+
+btnNameGB.addEventListener('click', () => {
+    showPantalla(PANTALLA_CREATOR);
+})
+
+btnConfirmName.addEventListener('click', () => {
+    showPantalla(PANTALLA_YOUR_COLLECTION);
+})
+
+btnPlayP.addEventListener('click', () => {
+    showPantalla(PANTALLA_JUGADORES);
+})
+
+btnGBUC.addEventListener('click', () => {
+    showPantalla(PANTALLA_CONFIG);
+})
+
+
+//* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
+function reiniciarJuego() {
+    indicePregunta = 0;
+    contador0 = 0;
+    contador1 = 0;
+    contador2 = 0;
+}
+
+btnRESTART.addEventListener('click', () => {
+    reiniciarJuego();
+    showPantalla(PANTALLA_CONFIG);
+})
+
+btnMENU.addEventListener('click', () => {
+    reiniciarJuego();
     showPantalla(PANTALLA_INICIAL);
+})
+
+showPantalla(PANTALLA_INICIAL);
