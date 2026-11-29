@@ -29,6 +29,7 @@ const btnNameTrivia = document.querySelector("#CreatorContinue");
 const btnNameGB = document.querySelector("#NombreGoBack");
 const btnConfirmName = document.querySelector("#CreatorSave");
 const btnPlayP = document.querySelector("#MenuPlay");
+const btnGBUC = document.querySelector("#GoBackUsersCreations");
 
 
 
@@ -266,6 +267,9 @@ btnPlayP.addEventListener('click', () => {
     showPantalla(PANTALLA_JUGADORES);
 })
 
+btnGBUC.addEventListener('click', () => {
+    showPantalla(PANTALLA_CONFIG);
+})
 
 //* Es importante limpiar los contadores así no se suman los puntos entre rondas distintas :p
 function reiniciarJuego() {
