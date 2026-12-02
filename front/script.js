@@ -521,10 +521,8 @@ botonesEstrella.forEach((boton) => {
         pintarEstrellasRating(puntaje)
 
         try {
-            const resultado = await votarTriviaApi(triviaARatear, puntaje)
-            pRatingMensaje.textContent =
-                `Thanks! Average: ${resultado.rating} ★ (${resultado.cantidadVotos} votes)`
-            cargarTabla()   // la tabla de "Users creations" ya muestra el nuevo rating
+            await votarTriviaApi(triviaARatear, puntaje)
+            cargarTabla()
         } catch (error) {
             pRatingMensaje.textContent = error.message
         }
