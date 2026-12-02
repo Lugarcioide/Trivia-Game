@@ -146,3 +146,13 @@ export async function votarTrivia(id, usuarioId, datos) {
         tuVoto: puntaje
     }
 }
+
+export async function sumarJugada(id) {
+    const trivia = await obtenerTrivia(id)   // si no existe, tira 404
+
+    trivia.vecesJugada++
+
+    await actualizar(id, { vecesJugada: trivia.vecesJugada })
+
+    return { vecesJugada: trivia.vecesJugada }
+}

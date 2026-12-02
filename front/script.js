@@ -142,6 +142,11 @@ async function votarTriviaApi(id, puntaje) {
     })
 }
 
+async function sumarJugadaApi(id) {
+    return await pedir(`/trivias/${id}/jugada`, { method: "PUT" })
+}
+
+
 // =====================================================================
 //  REFERENCIAS AL HTML
 // =====================================================================
@@ -537,10 +542,18 @@ btnNo.addEventListener("click", () => {
     triviaElegida = null
 })
 
-btnSi.addEventListener("click", () => {
+btnSi.addEventListener("click", async () => {
     popup.hidden = true
+    const id = triviaElegida.id
     startTrivia(triviaElegida.questions, triviaElegida.id)
     triviaElegida = null
+
+    try {
+        await sumarJugadaApi(id)
+        cargarTabla()   // para que al volver la tabla ya muestre el número nuevo
+    } catch (error) {
+        console.log(error.message)
+    }
 })
 
 btnNo2.addEventListener("click", () => {

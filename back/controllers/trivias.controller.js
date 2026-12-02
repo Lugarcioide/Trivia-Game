@@ -1,4 +1,4 @@
-import { listarTrivias, obtenerTrivia, crearTrivia, borrarTrivia, votarTrivia } from "../services/trivias.service.js"
+import { listarTrivias, obtenerTrivia, crearTrivia, borrarTrivia, votarTrivia, sumarJugada } from "../services/trivias.service.js"
 
 // GET /trivias · GET /trivias?buscar=poke&orden=popular-desc&autor=1
 export async function listar(req, res) {
@@ -52,6 +52,15 @@ export async function borrar(req, res) {
 export async function votar(req, res) {
     try {
         const resultado = await votarTrivia(req.params.id, req.usuario.id, req.body)
+        res.json(resultado)
+    } catch (error) {
+        res.status(error.status || 500).json({ mensaje: error.message })
+    }
+}
+
+export async function jugar(req, res) {
+    try {
+        const resultado = await sumarJugada(req.params.id)
         res.json(resultado)
     } catch (error) {
         res.status(error.status || 500).json({ mensaje: error.message })
