@@ -304,7 +304,7 @@ function reiniciarJuego() {
     contador0 = 0;
     contador1 = 0;
     contador2 = 0;
-
+    triviaIdActual = null;
 }
 
 btnRESTART.addEventListener('click', () => {
