@@ -1,4 +1,4 @@
-import { buscarTodas, buscarPorId, guardar, eliminar } from "../repositories/trivias.repository.js"
+import { buscarTodas, buscarPorId, guardar, eliminar, actualizar } from "../repositories/trivias.repository.js"
 import { buscarPorId as buscarUsuarioPorId } from "../repositories/usuarios.repository.js"
 
 // Un error normal, pero con un número adentro.
@@ -57,6 +57,7 @@ async function filaDeLaTabla(trivia) {
             ? { username: autor.username, foto: autor.foto }
             : { username: "deleted user", foto: null },
         rating: trivia.rating,
+        cantidadVotos: trivia.votos.length,
         vecesJugada: trivia.vecesJugada,
     }
 }
@@ -78,9 +79,9 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     }
 
     if (orden === "popular-desc") {
-        lista.sort((a, b) => b.rating - a.rating)
+        lista.sort((a, b) => b.rating - a.rating || b.cantidadVotos - a.cantidadVotos)
     } else if (orden === "popular-asc") {
-        lista.sort((a, b) => a.rating - b.rating)
+        lista.sort((a, b) => a.rating - b.rating || a.cantidadVotos - b.cantidadVotos)
     } else if (orden === "jugadas-desc") {
         lista.sort((a, b) => b.vecesJugada - a.vecesJugada)
     } else if (orden === "jugadas-asc") {
@@ -100,12 +101,12 @@ export async function obtenerTrivia(id) {
 
 export async function crearTrivia(datos, usuarioId) {
     const limpios = validar(datos)
-   const autor = await buscarUsuarioPorId(usuarioId)
+    const autor = await buscarUsuarioPorId(usuarioId)
     if (!autor) {
         throw errorCon(404, "There's no user with id " + usuarioId)
     }
     limpios.usuario = usuarioId // el autor es el usuario que crea la trivia
-    
+
     return await guardar(limpios)
 }
 
@@ -113,4 +114,35 @@ export async function borrarTrivia(id, usuarioId) {
     const trivia = await obtenerTrivia(id)
     chequearQueSeaTuya(trivia, usuarioId)
     return await eliminar(id)
+}
+
+// PUT /trivias/:id/rating
+// Si el usuario ya votó esta trivia, se pisa su voto. Si no, se agrega.
+export async function votarTrivia(id, usuarioId, datos) {
+    const puntaje = Number(datos.puntaje)
+
+    if (!Number.isInteger(puntaje) || puntaje < 1 || puntaje > 5) {
+        throw errorCon(400, "The rating must be a whole number from 1 to 5")
+    }
+
+    const trivia = await obtenerTrivia(id)   // si no existe, ya tira 404
+
+    const votoAnterior = trivia.votos.find((v) => v.usuario.toString() === usuarioId)
+
+    if (votoAnterior) {
+        votoAnterior.puntaje = puntaje                         // regla 4: se reescribe
+    } else {
+        trivia.votos.push({ usuario: usuarioId, puntaje: puntaje })
+    }
+
+    const suma = trivia.votos.reduce((total, v) => total + v.puntaje, 0)
+    const promedio = Math.round((suma / trivia.votos.length) * 10) / 10   // 1 decimal
+
+    await actualizar(id, { votos: trivia.votos, rating: promedio })
+
+    return {
+        rating: promedio,
+        cantidadVotos: trivia.votos.length,
+        tuVoto: puntaje
+    }
 }

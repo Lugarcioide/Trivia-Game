@@ -8,6 +8,11 @@ const preguntaSchema = new mongoose.Schema({
     incorrect_answers: { type: [String], required: true }
 }, { _id: false })
 
+const votoSchema = new mongoose.Schema({
+    usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true },
+    puntaje: { type: Number, required: true, min: 1, max: 5 }
+}, { _id: false })
+
 // El molde de una trivia.
 // idAutor sigue siendo el número del usuario del array (datos.js):
 // los usuarios pasan a la base recién en la clase 11.
@@ -16,7 +21,8 @@ const triviaSchema = new mongoose.Schema({
     rating: { type: Number, default: 0, min: 0, max: 5 },
     vecesJugada: { type: Number, default: 0, min: 0 },
     questions: { type: [preguntaSchema], required: true },
-    usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true }
+    usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true },
+    votos: { type: [votoSchema], default: [] }
 },
 
     {
