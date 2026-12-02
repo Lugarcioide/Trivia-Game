@@ -146,7 +146,7 @@ export function rellenarPreguntas() {
     return true;
 }
 
-export function startTrivia(preguntas) {
+export function startTrivia(preguntas, triviaId = null) {
     reiniciarJuego();
     triviaIdActual = triviaId;
     guardarPreguntas(preguntas);
