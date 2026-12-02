@@ -2,7 +2,7 @@ import { cargarCategorias, pedirPreguntas } from './api.js';
 import { llenarSelect, mostrarError, decodificar, mostrarPregunta, mostrarResultados, crearEstrellas, ajustarEscala } from './ui.js';
 import { showPantalla } from './router.js';
 import { PANTALLA_INICIAL, PANTALLA_JUGADORES, PANTALLA_CONFIG, PANTALLA_JUEGO, PANTALLA_JUEGO2, PANTALLA_FINAL } from './router.js';
-import { cargarTabla } from '../script.js'
+import { cargarTabla, mostrarRating } from '../script.js'
 import { PANTALLA_SIGNUP, PANTALLA_LOGIN, PANTALLA_PROFILE, PANTALLA_YOUR_COLLECTION, PANTALLA_CREATOR, PANTALLA_NAME_TRIVIA, PANTALLA_USERS_CREATIONS } from './router.js';
 
 const ROUNDS = document.querySelector("#rounds");
@@ -39,6 +39,7 @@ let preguntasGuardadas = [];
 let respuestasGuardadas = [];
 let respuestasCorrectasGuardadas = [];
 let UnJugador = true
+let triviaIdActual = null;
 let indicePregunta = 0;
 let contador0 = 0;
 let contador1 = 0;
@@ -75,6 +76,7 @@ window.addEventListener("resize", ajustarEscala);
 
 //*-------------------- Configuracion de Juego --------------------
 BTN_OK.addEventListener("click", async () => {
+    triviaIdActual = null;
     MENSAJE_ERROR.textContent = "";
 
     const cantidad = Number(ROUNDS.value);
@@ -146,6 +148,7 @@ export function rellenarPreguntas() {
 
 export function startTrivia(preguntas) {
     reiniciarJuego();
+    triviaIdActual = triviaId;
     guardarPreguntas(preguntas);
     showPantalla(UnJugador ? PANTALLA_JUEGO : PANTALLA_JUEGO2);
     rellenarPreguntas();
@@ -178,6 +181,7 @@ function confirmarRespuesta() {
     if (!rellenarPreguntas()) {
         showPantalla(PANTALLA_FINAL);
         mostrarResultados(UnJugador, contador0, contador1, contador2);
+        mostrarRating(triviaIdActual);
     }
 }
 
@@ -300,6 +304,7 @@ function reiniciarJuego() {
     contador0 = 0;
     contador1 = 0;
     contador2 = 0;
+
 }
 
 btnRESTART.addEventListener('click', () => {

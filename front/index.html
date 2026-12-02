@@ -16,7 +16,7 @@
 
         <!-- *-------------Pantalla de Inicio --------------->
         <div id="pantallaInicio" class="pantalla">
-            <h1 class="titulo tituloGrande"  >Play</h1>
+            <h1 class="titulo tituloGrande">Play</h1>
             <p class="subtitulo">Press any key to start</p>
         </div>
 
@@ -65,7 +65,7 @@
                 <p id="loginMensaje"></p>
 
                 <button type="submit" id="btnLogin">Log in</button>
-                 <button type="button" id="gobacklogin">Go Back</button>
+                <button type="button" id="gobacklogin">Go Back</button>
             </form>
 
             <p class="cambiar-pantalla">
@@ -91,7 +91,7 @@
                     <p id="menuMensaje"></p>
                     <input type="file" id="inputFoto" accept="image/*">
                     <button type="button" id="MenuPlay">Play</button>
-                   
+
                 </div>
             </div>
         </div>
@@ -347,6 +347,18 @@
                     <p id="resultadoJ2" class="puntaje"></p>
                 </div>
             </div>
+        </section>
+
+        <section id="seccionRating" style="display: none;">
+            <p class="etiqueta">Rate</p>
+            <div id="estrellasRating">
+                <button type="button" class="rateStar" data-valor="1" aria-label="1 star">☆</button>
+                <button type="button" class="rateStar" data-valor="2" aria-label="2 stars">☆</button>
+                <button type="button" class="rateStar" data-valor="3" aria-label="3 stars">☆</button>
+                <button type="button" class="rateStar" data-valor="4" aria-label="4 stars">☆</button>
+                <button type="button" class="rateStar" data-valor="5" aria-label="5 stars">☆</button>
+            </div>
+            <p id="ratingMensaje"></p>
         </section>
 
         <div id="btnEnd">

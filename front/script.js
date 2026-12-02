@@ -135,6 +135,13 @@ async function borrarTrivia(id) {
     return await pedir(`/trivias/${id}`, { method: "DELETE" })
 }
 
+async function votarTriviaApi(id, puntaje) {
+    return await pedir(`/trivias/${id}/rating`, {
+        method: "PUT",
+        body: JSON.stringify({ puntaje })
+    })
+}
+
 // =====================================================================
 //  REFERENCIAS AL HTML
 // =====================================================================
@@ -189,6 +196,11 @@ const inpNombreTrivia = document.querySelector("#TriviaTitle")
 const pNombreMensaje = document.querySelector("#NombreMensaje")
 const btnVolverAPreguntas = document.querySelector("#NombreGoBack")
 const btnGuardarTrivia = document.querySelector("#CreatorSave")
+
+// ----- Rating -----
+const seccionRating = document.querySelector("#seccionRating")
+const botonesEstrella = document.querySelectorAll(".rateStar")
+const pRatingMensaje = document.querySelector("#ratingMensaje")
 
 const MINIMO_PREGUNTAS = 10
 const DE_A_CUANTAS = 2
@@ -363,6 +375,7 @@ inputFoto.addEventListener("change", async () => {
 //  TABLAS
 // =====================================================================
 function estrellas(rating) {
+    const redondeado = Math.round(rating)
     let texto = ""
     for (let i = 1; i <= 5; i++) {
         texto += i <= rating ? "★" : "☆"
@@ -476,6 +489,49 @@ selectOrdenColeccion.addEventListener("change", cargarColeccion)
 inputBuscadorColeccion.addEventListener("input", cargarColeccion)
 
 // =====================================================================
+//  RATING (pantalla final)
+// =====================================================================
+let triviaARatear = null
+
+function pintarEstrellasRating(valor) {
+    botonesEstrella.forEach((boton) => {
+        boton.textContent = Number(boton.dataset.valor) <= valor ? "★" : "☆"
+    })
+}
+
+// La llama main.js cuando termina la partida.
+// triviaId === null -> era de OTDB -> no se muestra (regla 2)
+export function mostrarRating(triviaId) {
+    triviaARatear = triviaId
+    pintarEstrellasRating(0)
+    pRatingMensaje.textContent = ""
+
+    if (triviaId && obtenerToken()) {
+        seccionRating.style.display = "flex"
+    } else {
+        seccionRating.style.display = "none"
+    }
+}
+
+botonesEstrella.forEach((boton) => {
+    boton.addEventListener("click", async () => {
+        if (!triviaARatear) return
+
+        const puntaje = Number(boton.dataset.valor)
+        pintarEstrellasRating(puntaje)
+
+        try {
+            const resultado = await votarTriviaApi(triviaARatear, puntaje)
+            pRatingMensaje.textContent =
+                `Thanks! Average: ${resultado.rating} ★ (${resultado.cantidadVotos} votes)`
+            cargarTabla()   // la tabla de "Users creations" ya muestra el nuevo rating
+        } catch (error) {
+            pRatingMensaje.textContent = error.message
+        }
+    })
+})
+
+// =====================================================================
 //  POPUPS
 // =====================================================================
 btnNo.addEventListener("click", () => {
@@ -485,7 +541,7 @@ btnNo.addEventListener("click", () => {
 
 btnSi.addEventListener("click", () => {
     popup.hidden = true
-    startTrivia(triviaElegida.questions)
+    startTrivia(triviaElegida.questions, triviaElegida.id)
     triviaElegida = null
 })
 
