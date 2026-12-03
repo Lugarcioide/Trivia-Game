@@ -160,217 +160,221 @@
                 <button type="button" id="btn-no2">NO</button>
             </div>
         </div>
-    </div>
-
-    <!-- *-------------Pantalla de Ponerle Nombre --------------->
-    <div id="pantallaNameTrivia" class="pantalla">
-        <h1 class="titulo">Trivia Creator</h1>
-        <h2 class="subtitulo">Name your trivia</h2>
-        <input type="text" id="TriviaTitle" placeholder="Trivia Name">
-
-        <p id="NombreMensaje"></p>
-
-        <button type="button" id="NombreGoBack">Go Back</button>
-        <button type="button" id="CreatorSave">Continue</button>
-    </div>
 
 
-    <!-- *-------------Pantalla de Jugadores --------------->
-    <div id="pantallaJugadores" class="pantalla">
-        <button id="btnVolver" class="macaquito">Macaco</button>
-        <h1 class="titulo">Players</h1>
-        <p class="subtitulo">How many are playing?</p>
-        <div id="opcionesJugadores">
-            <button id="btnJUG1" class="btnJugador">1</button>
-            <button id="btnJUG2" class="btnJugador">2</button>
+        <!-- *-------------Pantalla de Ponerle Nombre --------------->
+        <div id="pantallaNameTrivia" class="pantalla">
+            <h1 class="titulo">Trivia Creator</h1>
+            <h2 class="subtitulo">Name your trivia</h2>
+            <input type="text" id="TriviaTitle" placeholder="Trivia Name">
+
+            <p id="NombreMensaje"></p>
+
+            <button type="button" id="NombreGoBack">Go Back</button>
+            <button type="button" id="CreatorSave">Continue</button>
         </div>
-    </div>
 
-    <!-- *-------------Pantalla de Configuración --------------->
-    <div id="pantallaConfig" class="pantalla">
-        <button id="btnmacacoconfig" class="macaquito">Macaco</button>
-        <h1 class="titulo">Game Mode</h1>
 
-        <form id="modoJuego">
-            <fieldset class="fila">
-                <legend class="etiqueta">Difficulty:</legend>
-                <label class="opcion"><input type="radio" id="easy" name="difficulty" value="easy" checked>Easy</label>
-                <label class="opcion"><input type="radio" id="medium" name="difficulty" value="medium">Medium</label>
-                <label class="opcion"><input type="radio" id="hard" name="difficulty" value="hard">Hard</label>
-            </fieldset>
+        <!-- *-------------Pantalla de Jugadores --------------->
+        <div id="pantallaJugadores" class="pantalla">
+            <button id="btnVolver" class="macaquito"></button>
+            <h1 class="titulo">Players</h1>
+            <p class="subtitulo">How many are playing?</p>
+            <div id="opcionesJugadores">
+                <button id="btnJUG1" class="btnJugador">1</button>
+                <button id="btnJUG2" class="btnJugador">2</button>
+            </div>
+        </div>
 
-            <div class="fila">
-                <label class="etiqueta" for="rounds">Rounds:</label>
-                <div class="slider">
-                    <span>5</span>
-                    <div class="sliderPista">
-                        <input type="range" id="rounds" name="amount" min="5" max="25" value="20">
-                        <output id="roundsOutput" for="rounds">20</output>
+        <!-- *-------------Pantalla de Configuración --------------->
+        <div id="pantallaConfig" class="pantalla">
+            <button id="btnmacacoconfig" class="macaquito"></button>
+            <h1 class="titulo">Game Mode</h1>
+
+            <form id="modoJuego">
+                <fieldset class="fila">
+                    <legend class="etiqueta">Difficulty:</legend>
+                    <label class="opcion"><input type="radio" id="easy" name="difficulty" value="easy"
+                            checked>Easy</label>
+                    <label class="opcion"><input type="radio" id="medium" name="difficulty"
+                            value="medium">Medium</label>
+                    <label class="opcion"><input type="radio" id="hard" name="difficulty" value="hard">Hard</label>
+                </fieldset>
+
+                <div class="fila">
+                    <label class="etiqueta" for="rounds">Rounds:</label>
+                    <div class="slider">
+                        <span>5</span>
+                        <div class="sliderPista">
+                            <input type="range" id="rounds" name="amount" min="5" max="25" value="20">
+                            <output id="roundsOutput" for="rounds">20</output>
+                        </div>
+                        <span>25</span>
                     </div>
-                    <span>25</span>
                 </div>
-            </div>
 
+                <div class="fila">
+                    <label class="etiqueta" for="categoria">Categories:</label>
+                    <select id="categoria" name="category"></select>
+                    <button type="button" id="btnWorldWide">Go World Wide</button>
+                </div>
+
+                <fieldset class="fila">
+                    <legend class="etiqueta">Type:</legend>
+                    <label class="opcion"><input type="radio" id="VoF" name="type" value="boolean">T or F</label>
+                    <label class="opcion opcionAncha"><input type="radio" id="multiple" name="type" value="multiple"
+                            checked>Multiple choice</label>
+                </fieldset>
+
+                <p id="mensajeError"></p>
+
+                <button id="btnOK" class="btnMorado" type="button">OK</button>
+            </form>
+        </div>
+
+        <!-- *-------------Pantalla de World Wide --------------->
+        <div id="pantallaUsersCreations" class="pantalla">
+            <h1 class="titulo">Users’ creations</h1>
             <div class="fila">
-                <label class="etiqueta" for="categoria">Categories:</label>
-                <select id="categoria" name="category"></select>
-                <button type="button" id="btnWorldWide">Go World Wide</button>
+                <label class="etiqueta" for="orden">Sort by:</label>
+                <select id="orden">
+                    <option value="">Newest</option>
+                    <option value="popular-desc">Most to least popular</option>
+                    <option value="popular-asc">Least to most popular</option>
+                    <option value="jugadas-desc">Most to least played</option>
+                    <option value="jugadas-asc">Least to most played</option>
+                </select>
             </div>
 
-            <fieldset class="fila">
-                <legend class="etiqueta">Type:</legend>
-                <label class="opcion"><input type="radio" id="VoF" name="type" value="boolean">T or F</label>
-                <label class="opcion opcionAncha"><input type="radio" id="multiple" name="type" value="multiple"
-                        checked>Multiple choice</label>
+            <div class="tabla-wrap">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th colspan="2">Author</th>
+                            <th>Rating</th>
+                            <th>Play count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla">
+                        <tr class="fila">
+                            <td class="categoria"></td>
+                            <td class="autor"></td>
+                            <td class="avatar-cell"></td>
+                            <td><span class="estrellas" aria-label="5 de 5">★★★★★</span></td>
+                            <td class="conteo"></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <input type="text" id="buscador" placeholder="Search by category or author">
+            <button type="button" id="buscar">Search</button>
+
+            <button class="btn-volver" id="GoBackUsersCreations" type="button">Go Back</button>
+
+            <!-- *-------------Pop-up de confirmación --------------->
+            <div class="popup" hidden>
+                <div class="popup-caja">
+                    <h2 class="popup-titulo">Are you sure you want to play</h2>
+                    <p id="popup-categoria"></p>
+
+                    <button type="button" id="btn-si">YES</button>
+                    <button type="button" id="btn-no">NO</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- *-------------Pantalla de 1 Jugador --------------->
+        <div id="pantallaJuego" class="pantalla">
+            <h2 id="question0" class="pregunta"></h2>
+            <fieldset id="questions0" class="respuestas">
+                <label><input type="radio" class="answers" name="0"><span></span></label>
+                <label><input type="radio" class="answers" name="0"><span></span></label>
+                <label><input type="radio" class="answers" name="0"><span></span></label>
+                <label><input type="radio" class="answers" name="0"><span></span></label>
             </fieldset>
-
-            <p id="mensajeError"></p>
-
-            <button id="btnOK" class="btnMorado" type="button">OK</button>
-        </form>
-    </div>
-
-    <!-- *-------------Pantalla de World Wide --------------->
-    <div id="pantallaUsersCreations" class="pantalla">
-        <h1 class="titulo">Users’ creations</h1>
-        <div class="fila">
-            <label class="etiqueta" for="orden">Sort by:</label>
-            <select id="orden">
-                <option value="">Newest</option>
-                <option value="popular-desc">Most to least popular</option>
-                <option value="popular-asc">Least to most popular</option>
-                <option value="jugadas-desc">Most to least played</option>
-                <option value="jugadas-asc">Least to most played</option>
-            </select>
+            <button id="btnConfirm" class="btnMorado">Confirm</button>
         </div>
 
-        <div class="tabla-wrap">
-            <table class="tabla">
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th colspan="2">Author</th>
-                        <th>Rating</th>
-                        <th>Play count</th>
-                    </tr>
-                </thead>
-                <tbody id="cuerpo-tabla">
-                    <tr class="fila">
-                        <td class="categoria"></td>
-                        <td class="autor"></td>
-                        <td class="avatar-cell"></td>
-                        <td><span class="estrellas" aria-label="5 de 5">★★★★★</span></td>
-                        <td class="conteo"></td>
-                    </tr>
+        <!-- *-------------Pantalla de 2 Jugadores --------------->
+        <div id="pantallaJuego2" class="pantalla">
+            <div id="columnas">
+                <div id="player1" class="columnaJugador">
+                    <h2 id="question1" class="pregunta"></h2>
+                    <fieldset id="questions1" class="respuestas">
+                        <label><input type="radio" class="answers" name="1"><span></span></label>
+                        <label><input type="radio" class="answers" name="1"><span></span></label>
+                        <label><input type="radio" class="answers" name="1"><span></span></label>
+                        <label><input type="radio" class="answers" name="1"><span></span></label>
+                    </fieldset>
+                </div>
 
-                </tbody>
-            </table>
-        </div>
+                <div id="divisor"></div>
 
-        <input type="text" id="buscador" placeholder="Search by category or author">
-        <button type="button" id="buscar">Search</button>
-
-        <button class="btn-volver" id="GoBackUsersCreations" type="button">Go Back</button>
-
-        <!-- *-------------Pop-up de confirmación --------------->
-        <div class="popup" hidden>
-            <div class="popup-caja">
-                <h2 class="popup-titulo">Are you sure you want to play</h2>
-                <p id="popup-categoria"></p>
-
-                <button type="button" id="btn-si">YES</button>
-                <button type="button" id="btn-no">NO</button>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- *-------------Pantalla de 1 Jugador --------------->
-    <div id="pantallaJuego" class="pantalla">
-        <h2 id="question0" class="pregunta"></h2>
-        <fieldset id="questions0" class="respuestas">
-            <label><input type="radio" class="answers" name="0"><span></span></label>
-            <label><input type="radio" class="answers" name="0"><span></span></label>
-            <label><input type="radio" class="answers" name="0"><span></span></label>
-            <label><input type="radio" class="answers" name="0"><span></span></label>
-        </fieldset>
-        <button id="btnConfirm" class="btnMorado">Confirm</button>
-    </div>
-
-    <!-- *-------------Pantalla de 2 Jugadores --------------->
-    <div id="pantallaJuego2" class="pantalla">
-        <div id="columnas">
-            <div id="player1" class="columnaJugador">
-                <h2 id="question1" class="pregunta"></h2>
-                <fieldset id="questions1" class="respuestas">
-                    <label><input type="radio" class="answers" name="1"><span></span></label>
-                    <label><input type="radio" class="answers" name="1"><span></span></label>
-                    <label><input type="radio" class="answers" name="1"><span></span></label>
-                    <label><input type="radio" class="answers" name="1"><span></span></label>
-                </fieldset>
-            </div>
-
-            <div id="divisor"></div>
-
-            <div id="player2" class="columnaJugador">
-                <h2 id="question2" class="pregunta"></h2>
-                <fieldset id="questions2" class="respuestas">
-                    <label><input type="radio" class="answers" name="2"><span></span></label>
-                    <label><input type="radio" class="answers" name="2"><span></span></label>
-                    <label><input type="radio" class="answers" name="2"><span></span></label>
-                    <label><input type="radio" class="answers" name="2"><span></span></label>
-                </fieldset>
-            </div>
-        </div>
-
-        <button id="btnConfirm2" class="btnMorado">Confirm</button>
-    </div>
-
-    <!-- *------------- Pantalla Final --------------->
-    <div id="pantallaFinal" class="pantalla">
-
-        <!-- Resultado 1 jugador -->
-        <section id="resultados1P">
-            <h2 class="nombreJugador">Player 1</h2>
-            <p id="resultado" class="puntaje"></p>
-        </section>
-
-        <!-- Resultado 2 jugadores -->
-        <section id="resultados2P">
-            <div id="resultsPlayer1" class="resultadoJugador">
-                <h2 id="whatPlayer1" class="nombreJugador">Player 1</h2>
-                <div class="tarjeta">
-                    <h3 id="tituloJ1" class="estado">Winner</h3>
-                    <p id="resultadoJ1" class="puntaje"></p>
+                <div id="player2" class="columnaJugador">
+                    <h2 id="question2" class="pregunta"></h2>
+                    <fieldset id="questions2" class="respuestas">
+                        <label><input type="radio" class="answers" name="2"><span></span></label>
+                        <label><input type="radio" class="answers" name="2"><span></span></label>
+                        <label><input type="radio" class="answers" name="2"><span></span></label>
+                        <label><input type="radio" class="answers" name="2"><span></span></label>
+                    </fieldset>
                 </div>
             </div>
 
-            <div id="resultsPlayer2" class="resultadoJugador">
-                <h2 id="whatPlayer2" class="nombreJugador">Player 2</h2>
-                <div class="tarjeta">
-                    <h3 id="tituloJ2" class="estado">Womp womp...</h3>
-                    <p id="resultadoJ2" class="puntaje"></p>
+            <button id="btnConfirm2" class="btnMorado">Confirm</button>
+        </div>
+
+        <!-- *------------- Pantalla Final --------------->
+        <div id="pantallaFinal" class="pantalla">
+
+            <!-- Resultado 1 jugador -->
+            <section id="resultados1P">
+                <h2 class="nombreJugador">Player 1</h2>
+                <p id="resultado" class="puntaje"></p>
+            </section>
+
+            <!-- Resultado 2 jugadores -->
+            <section id="resultados2P">
+                <div id="resultsPlayer1" class="resultadoJugador">
+                    <h2 id="whatPlayer1" class="nombreJugador">Player 1</h2>
+                    <div class="tarjeta">
+                        <h3 id="tituloJ1" class="estado">Winner</h3>
+                        <p id="resultadoJ1" class="puntaje"></p>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="seccionRating" style="display: none;">
-            <p class="etiqueta">Rate</p>
-            <div id="estrellasRating">
-                <button type="button" class="rateStar" data-valor="1" aria-label="1 star">☆</button>
-                <button type="button" class="rateStar" data-valor="2" aria-label="2 stars">☆</button>
-                <button type="button" class="rateStar" data-valor="3" aria-label="3 stars">☆</button>
-                <button type="button" class="rateStar" data-valor="4" aria-label="4 stars">☆</button>
-                <button type="button" class="rateStar" data-valor="5" aria-label="5 stars">☆</button>
-            </div>
-            <p id="ratingMensaje"></p>
-        </section>
+                <div id="resultsPlayer2" class="resultadoJugador">
+                    <h2 id="whatPlayer2" class="nombreJugador">Player 2</h2>
+                    <div class="tarjeta">
+                        <h3 id="tituloJ2" class="estado">Womp womp...</h3>
+                        <p id="resultadoJ2" class="puntaje"></p>
+                    </div>
+                </div>
+            </section>
 
-        <div id="btnEnd">
-            <button id="btnMenu" class="btnTexto">Go to Main Menu</button>
-            <button id="btnRestart" class="btnTexto">Restart</button>
+            <section id="seccionRating" style="display: none;">
+                <p class="etiqueta">Rate</p>
+                <div id="estrellasRating">
+                    <button type="button" class="rateStar" data-valor="1" aria-label="1 star">☆</button>
+                    <button type="button" class="rateStar" data-valor="2" aria-label="2 stars">☆</button>
+                    <button type="button" class="rateStar" data-valor="3" aria-label="3 stars">☆</button>
+                    <button type="button" class="rateStar" data-valor="4" aria-label="4 stars">☆</button>
+                    <button type="button" class="rateStar" data-valor="5" aria-label="5 stars">☆</button>
+                </div>
+                <p id="ratingMensaje"></p>
+            </section>
+
+            <div id="btnEnd">
+                <button id="btnMenu" class="btnTexto">Go to Main Menu</button>
+                <button id="btnRestart" class="btnTexto">Restart</button>
+            </div>
         </div>
     </div>
+
     </div>
 
     <script type="module" src="script.js"></script>

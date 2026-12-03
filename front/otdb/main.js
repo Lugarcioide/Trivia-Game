@@ -235,7 +235,6 @@ btnMACACO.addEventListener('click', () => {
     pantallaAnterior = PANTALLA_JUGADORES;
 })
 
-
 btnMACACOC.addEventListener('click', ifLogged);
 btnMACACOC.addEventListener('click', () => {
     pantallaAnterior = PANTALLA_CONFIG;

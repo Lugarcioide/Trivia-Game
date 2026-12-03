@@ -384,7 +384,7 @@ input::placeholder {
 .macaquito {
     position: absolute;
     top: 48px;
-    right: 150px;
+    right: 100px;
     display: flex;
     align-items: center;
     gap: 22px;
