@@ -383,7 +383,7 @@ function estrellas(rating) {
     const redondeado = Math.round(rating)
     let texto = ""
     for (let i = 1; i <= 5; i++) {
-        texto += i <= rating ? "★" : "☆"
+        texto += i <= redondeado ? "★" : "☆"
     }
     return texto
 }
