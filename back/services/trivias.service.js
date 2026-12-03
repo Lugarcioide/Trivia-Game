@@ -64,7 +64,6 @@ async function filaDeLaTabla(trivia) {
 
 export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     const trivias = await buscarTodas(soloMias ? usuarioId : null)
-    console.log("orden:", orden, "| primera:", trivias[0]?.category)
 
     let lista = []
     for (const t of trivias) {
