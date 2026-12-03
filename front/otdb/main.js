@@ -306,4 +306,15 @@ btnMENU.addEventListener('click', () => {
     showPantalla(PANTALLA_INICIAL);
 })
 
+document.addEventListener('keydown', (e) => {
+    const enJuego = PANTALLA_JUEGO.style.display === "flex"
+                 || PANTALLA_JUEGO2.style.display === "flex";
+
+    if (enJuego && e.key === "Escape") {
+        reiniciarJuego();
+        showPantalla(PANTALLA_CONFIG);
+    }
+});
+
+
 showPantalla(PANTALLA_INICIAL);

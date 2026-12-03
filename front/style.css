@@ -632,6 +632,19 @@ input::placeholder {
 }
 
 /* ---------- Juego ---------- */
+.esc {
+    position: absolute;
+    top: 48px;
+    right: 100px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 640px;
+    font-size: 18px;
+    color: var(--crema);
+    text-align: right;
+}
+
 .pregunta {
     max-width: 560px;
     font-size: 24px;
