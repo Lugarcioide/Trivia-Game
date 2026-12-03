@@ -87,7 +87,7 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     } else if (orden === "jugadas-asc") {
         lista.sort((a, b) => a.vecesJugada - b.vecesJugada)
     } else if (orden === "oldest") {
-        lista.reverse
+        lista.reverse()
     }
 
     return lista
