@@ -107,8 +107,6 @@ async function subirFoto(foto) {
     })
 }
 
-
-
 // =====================================================================
 //  TRIVIAS
 // =====================================================================
@@ -688,13 +686,26 @@ if (obtenerToken() && usuarioGuardado) {
     pLoginMensaje.textContent = `Logged in as ${usuarioGuardado.username}`
     mostrarUsuario(usuarioGuardado)
 
-    // se pide la versión fresca a la base (por si la foto cambió en otra pestaña)
+    /* // se pide la versión fresca a la base (por si la foto cambió en otra pestaña)
     obtenerYo()
         .then((usuario) => {
             guardarSesion(obtenerToken(), usuario)
             mostrarUsuario(usuario)
         })
-        .catch(() => { })
+        .catch(() => { }) */
+
+async function refrescarUsuario() {
+    try {
+        const usuario = await obtenerYo()
+        guardarSesion(obtenerToken(), usuario)
+        mostrarUsuario(usuario)
+    } catch (error) {}
+}
+refrescarUsuario()
+
+
+
+        
 }
 
 cargarTodo()
