@@ -8,9 +8,9 @@ function idValido(id) {
 // todas, o solo las de un autor
 export async function buscarTodas(usuarioId) {
     if (usuarioId) {
-        return await Trivia.find({ usuario: usuarioId })
+        return await Trivia.find({ usuario: usuarioId }).sort({ _id: -1 })
     }
-    return await Trivia.find()
+    return await Trivia.find().sort({ _id: -1 })
 }
 
 // si no existe devuelve undefined: NO decide, informa
