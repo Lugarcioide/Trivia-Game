@@ -1,6 +1,6 @@
 import { startTrivia } from './otdb/main.js';
 import { showPantalla } from './otdb/router.js';
-import { PANTALLA_PROFILE, PANTALLA_SIGNUP, PANTALLA_NAME_TRIVIA, PANTALLA_YOUR_COLLECTION} from './otdb/router.js';
+import { PANTALLA_PROFILE, PANTALLA_SIGNUP, PANTALLA_NAME_TRIVIA, PANTALLA_YOUR_COLLECTION } from './otdb/router.js';
 
 const BASE_URL = "https://trivia-game-o3cf.onrender.com"
 
@@ -72,7 +72,11 @@ async function pedir(ruta, opciones = {}) {
     }
 
     if (!respuesta.ok) {
-        throw new Error(datos?.mensaje || `Error ${respuesta.status}`)
+        let mensaje = `Error ${respuesta.status}`
+        if (datos && datos.mensaje) {
+            mensaje = datos.mensaje
+        }
+        throw new Error(mensaje)
     }
 
     return datos
@@ -686,26 +690,18 @@ if (obtenerToken() && usuarioGuardado) {
     pLoginMensaje.textContent = `Logged in as ${usuarioGuardado.username}`
     mostrarUsuario(usuarioGuardado)
 
-    /* // se pide la versión fresca a la base (por si la foto cambió en otra pestaña)
-    obtenerYo()
-        .then((usuario) => {
+    async function refrescarUsuario() {
+        try {
+            const usuario = await obtenerYo()
             guardarSesion(obtenerToken(), usuario)
             mostrarUsuario(usuario)
-        })
-        .catch(() => { }) */
-
-async function refrescarUsuario() {
-    try {
-        const usuario = await obtenerYo()
-        guardarSesion(obtenerToken(), usuario)
-        mostrarUsuario(usuario)
-    } catch (error) {}
-}
-refrescarUsuario()
+        } catch (error) { }
+    }
+    refrescarUsuario()
 
 
 
-        
+
 }
 
 cargarTodo()
