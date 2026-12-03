@@ -1,6 +1,6 @@
 import { startTrivia } from './otdb/main.js';
 import { showPantalla } from './otdb/router.js';
-import { PANTALLA_PROFILE, PANTALLA_SIGNUP } from './otdb/router.js';
+import { PANTALLA_PROFILE, PANTALLA_SIGNUP, PANTALLA_NAME_TRIVIA, PANTALLA_YOUR_COLLECTION} from './otdb/router.js';
 
 const BASE_URL = "https://trivia-game-o3cf.onrender.com"
 
@@ -639,6 +639,7 @@ btnContinuar.addEventListener("click", () => {
     }
     preguntasNuevas = preguntas
     pCreadorMensaje.textContent = "Questions ready! Now name your trivia"
+    showPantalla(PANTALLA_NAME_TRIVIA)
     inpNombreTrivia.focus()
 })
 
@@ -671,6 +672,7 @@ btnGuardarTrivia.addEventListener("click", async () => {
         pCreadorMensaje.textContent = ""
         reiniciarFormulario()
         await cargarTodo()
+        showPantalla(PANTALLA_YOUR_COLLECTION)
     } catch (error) {
         pNombreMensaje.textContent = error.message
     }

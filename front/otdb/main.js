@@ -25,9 +25,7 @@ const btnMyCollection = document.querySelector("#MenuCollection");
 const btnCollectionGB = document.querySelector("#ColeccionGoBack");
 const btnCreate = document.querySelector("#MenuCreate");
 const btnCreateGB = document.querySelector("#CreatorGoBack");
-const btnNameTrivia = document.querySelector("#CreatorContinue");
 const btnNameGB = document.querySelector("#NombreGoBack");
-const btnConfirmName = document.querySelector("#CreatorSave");
 const btnPlayP = document.querySelector("#MenuPlay");
 const btnGBUC = document.querySelector("#GoBackUsersCreations");
 const btnMACACOC = document.querySelector("#btnmacacoconfig");
@@ -273,16 +271,8 @@ btnCreateGB.addEventListener('click', () => {
     showPantalla(PANTALLA_PROFILE);
 })
 
-btnNameTrivia.addEventListener('click', () => {
-    showPantalla(PANTALLA_NAME_TRIVIA);
-})
-
 btnNameGB.addEventListener('click', () => {
     showPantalla(PANTALLA_CREATOR);
-})
-
-btnConfirmName.addEventListener('click', () => {
-    showPantalla(PANTALLA_YOUR_COLLECTION);
 })
 
 btnPlayP.addEventListener('click', () => {
