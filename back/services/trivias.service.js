@@ -137,7 +137,10 @@ export async function votarTrivia(id, usuarioId, datos) {
         trivia.votos.push({ usuario: usuarioId, puntaje: puntaje })
     }
 
-    const suma = trivia.votos.reduce((total, v) => total + v.puntaje, 0)
+    let suma = 0
+    trivia.votos.forEach((v) => {
+        suma += v.puntaje
+    })
     const promedio = Math.round((suma / trivia.votos.length) * 10) / 10   // 1 decimal
 
     await actualizar(id, { votos: trivia.votos, rating: promedio })
