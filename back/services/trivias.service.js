@@ -86,7 +86,7 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
         lista.sort((a, b) => b.vecesJugada - a.vecesJugada)
     } else if (orden === "jugadas-asc") {
         lista.sort((a, b) => a.vecesJugada - b.vecesJugada)
-    }
+    } 
 
     return lista
 }
