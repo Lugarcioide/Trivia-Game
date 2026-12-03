@@ -306,12 +306,12 @@ btnMENU.addEventListener('click', () => {
     showPantalla(PANTALLA_INICIAL);
 })
 
-/* const PANTALLA_JUEGO_1 = document.querySelector("#pantallaJuego");
-const PANTALLA_JUEGO_2 = document.querySelector("#pantallaJuego2"); */
+const PANTALLA_JUEGO_1 = document.querySelector("#pantallaJuego");
+const PANTALLA_JUEGO_2 = document.querySelector("#pantallaJuego2");
 
 document.addEventListener('keydown', (e) => {
-    const enJuego = showPantalla(PANTALLA_JUEGO).style.display === "flex"
-                 || showPantalla(PANTALLA_JUEGO2).style.display === "flex";
+    const enJuego = PANTALLA_JUEGO_1.style.display === "flex"
+                 || PANTALLA_JUEGO_2.style.display === "flex";
 
     if (enJuego && e.key === "Escape") {
         reiniciarJuego();
