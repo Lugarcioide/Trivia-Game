@@ -96,7 +96,7 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
 export async function obtenerTrivia(id) {
     const trivia = await buscarPorId(id)
     if (!trivia) {
-        throw errorCon(404, "There's no trivia with id " + id)
+        throw errorCon(404, "There's no trivia with omg! id " + id)
     }
     return trivia
 }
