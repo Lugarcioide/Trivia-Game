@@ -22,12 +22,12 @@ export async function buscarPorId(id) {
 }
 
 export async function guardar(datos) {
-   const nueva = new Trivia(datos)
+    const nueva = new Trivia(datos)
     return await nueva.save()
 }
 
 export async function actualizar(id, datos) {
-    if (!idValido(id)) { 
+    if (!idValido(id)) {
         return null
     }
     return await Trivia.findByIdAndUpdate(id, datos, { returnDocument: "after" })

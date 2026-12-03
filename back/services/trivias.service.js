@@ -64,6 +64,7 @@ async function filaDeLaTabla(trivia) {
 
 export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     const trivias = await buscarTodas(soloMias ? usuarioId : null)
+    console.log("orden:", orden, "| primera:", trivias[0]?.category)
 
     let lista = []
     for (const t of trivias) {
@@ -87,7 +88,7 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     } else if (orden === "jugadas-asc") {
         lista.sort((a, b) => a.vecesJugada - b.vecesJugada)
     } else if (orden === "oldest") {
-        lista.reverse()
+        lista.reverse()   // venía de la más nueva a la más vieja: la damos vuelta
     }
 
     return lista
