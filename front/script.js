@@ -39,8 +39,12 @@ function cerrarSesion() {
 // =====================================================================
 //  FETCH CENTRAL: le pone el token a todo y maneja los errores
 // =====================================================================
-async function pedir(ruta, opciones = {}) {
-    const headers = { ...(opciones.headers || {}) }
+async function pedir(ruta, opciones) {
+    if (!opciones) {
+        opciones = {}
+    }
+
+    const headers = {}
 
     if (opciones.body) {
         headers["Content-Type"] = "application/json"
@@ -53,7 +57,11 @@ async function pedir(ruta, opciones = {}) {
 
     let respuesta
     try {
-        respuesta = await fetch(`${BASE_URL}${ruta}`, { ...opciones, headers })
+        respuesta = await fetch(`${BASE_URL}${ruta}`, {
+            method: opciones.method,
+            headers: headers,
+            body: opciones.body
+        })
     } catch (error) {
         throw new Error("Could not connect to the server. Is it running?")
     }
