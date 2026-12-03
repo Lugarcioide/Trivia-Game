@@ -1,6 +1,5 @@
 import { listarTrivias, obtenerTrivia, crearTrivia, borrarTrivia, votarTrivia, sumarJugada } from "../services/trivias.service.js"
 
-// GET /trivias · GET /trivias?buscar=poke&orden=popular-desc&autor=1
 export async function listar(req, res) {
     try {
         const buscar = req.query.buscar;
@@ -18,7 +17,6 @@ export async function listar(req, res) {
     }
 }
 
-// GET /trivias/:id
 export async function obtener(req, res) {
     try {
         const trivia = await obtenerTrivia(req.params.id)
@@ -28,7 +26,6 @@ export async function obtener(req, res) {
     }
 }
 
-// POST /trivias
 export async function crear(req, res) {
     try {
         const nueva = await crearTrivia(req.body, req.usuario.id)
@@ -38,7 +35,6 @@ export async function crear(req, res) {
     }
 }
 
-// DELETE /trivias/:id
 export async function borrar(req, res) {
     try {
         const id = req.params.id

@@ -4,12 +4,10 @@ import { pedirToken } from "../middlewares/autorizacion.middleware.js"
 
 const router = express.Router()
 
-/* router.get("/", listar)   // GET /usuarios */
+router.post("/registro", registrar)
+router.post("/login", login)
 
-router.post("/registro", registrar)          // libre
-router.post("/login", login)                 // libre
-
-router.get("/yo", pedirToken, yo)    
-router.put("/yo/foto", pedirToken, foto)        // protegida
+router.get("/yo", pedirToken, yo)
+router.put("/yo/foto", pedirToken, foto)
 
 export default router

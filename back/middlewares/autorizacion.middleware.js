@@ -5,25 +5,25 @@ export function pedirToken(req, res, next) {
 
     if (!cabecera) {
         return res.status(401).json({
-            mensaje: "No mandaste el token"
+            mensaje: "You did not send the token"
         })
     }
     const token = cabecera.split(" ")[1]
 
     if (!token) {
         return res.status(401).json({
-            mensaje: "El token vino mal escrito. Tiene que ser: Bearer <token>"
+            mensaje: "The token is malformed. It has to be: Bearer <token>"
         })
     }
     try {
         const datos = jwt.verify(token, process.env.JWT_SECRET)
-        req.usuario = datos        
+        req.usuario = datos
 
-        next()                  
+        next()
 
     } catch (error) {
         return res.status(401).json({
-            mensaje: "El token no es válido o ya venció"
+            mensaje: "The token is not valid or has expired"
         })
     }
 }

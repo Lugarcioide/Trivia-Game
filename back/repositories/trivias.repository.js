@@ -5,7 +5,6 @@ function idValido(id) {
     return mongoose.isValidObjectId(id)
 }
 
-// todas, o solo las de un autor
 export async function buscarTodas(usuarioId) {
     if (usuarioId) {
         return await Trivia.find({ usuario: usuarioId }).sort({ _id: -1 })
@@ -13,7 +12,6 @@ export async function buscarTodas(usuarioId) {
     return await Trivia.find().sort({ _id: -1 })
 }
 
-// si no existe devuelve undefined: NO decide, informa
 export async function buscarPorId(id) {
     if (!idValido(id)) {
         return null

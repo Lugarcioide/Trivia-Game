@@ -18,8 +18,6 @@ const btnRESTART = document.querySelector("#btnRestart");
 const btnMACACO = document.querySelector(".macaquito");
 const btnGWW = document.querySelector("#btnWorldWide");
 const btnIrLogin = document.querySelector("#irALogin");
-/* const btnRegistro = document.querySelector("#btnRegistro");
-const btnLogin = document.querySelector("#btnLogin"); */
 const btnIrRegistro = document.querySelector("#irARegistro");
 const btnMyCollection = document.querySelector("#MenuCollection");
 const btnCollectionGB = document.querySelector("#ColeccionGoBack");
@@ -198,7 +196,6 @@ entrarALaApp()
 
 //*-------------------- Cambiar Entre Pantallas --------------------
 
-//* cualquier tecla o click en la pantalla de inicio avanza
 function empezar() {
     if (PANTALLA_INICIO.style.display === "none") return;
     showPantalla(PANTALLA_JUGADORES);
@@ -311,7 +308,7 @@ const PANTALLA_JUEGO_2 = document.querySelector("#pantallaJuego2");
 
 document.addEventListener('keydown', (e) => {
     const enJuego = PANTALLA_JUEGO_1.style.display === "flex"
-                 || PANTALLA_JUEGO_2.style.display === "flex";
+        || PANTALLA_JUEGO_2.style.display === "flex";
 
     if (enJuego && e.key === "Escape") {
         reiniciarJuego();

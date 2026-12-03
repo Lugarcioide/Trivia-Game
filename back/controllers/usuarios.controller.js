@@ -6,8 +6,6 @@ import {
     cambiarFoto
 } from "../services/usuarios.service.js"
 
-
-// POST /usuarios/registro
 export async function registrar(req, res) {
     try {
         const nuevo = await registrarUsuario(req.body)
@@ -17,11 +15,10 @@ export async function registrar(req, res) {
     }
 }
 
-// POST /usuarios/login
 export async function login(req, res) {
     try {
         const resultado = await loginUsuario(req.body)
-        res.json(resultado)          // { token: "...", usuario: {...} }
+        res.json(resultado)
     } catch (error) {
         res.status(error.status || 500).json({ mensaje: error.message })
     }

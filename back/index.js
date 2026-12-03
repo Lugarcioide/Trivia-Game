@@ -4,10 +4,10 @@ import triviaRouter from "./routes/trivias.routes.js"
 import usuarioRouter from "./routes/usuarios.routes.js"
 import { pedirToken } from "./middlewares/autorizacion.middleware.js"
 import dotenv from "dotenv"
-dotenv.config()                    // 1) leer el .env
+dotenv.config()
 
 import { conectarBase } from "./config/db.js"
-await conectarBase() 
+await conectarBase()
 
 const app = express()
 const PORT = process.env.PORT || 3000

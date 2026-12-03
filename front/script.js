@@ -4,7 +4,7 @@ import { PANTALLA_PROFILE, PANTALLA_SIGNUP, PANTALLA_NAME_TRIVIA, PANTALLA_YOUR_
 
 const BASE_URL = "https://trivia-game-o3cf.onrender.com"
 
-//klrngrelkngelkg
+
 // =====================================================================
 //  SESIÓN (token + usuario en localStorage)
 // =====================================================================
@@ -286,7 +286,6 @@ formLogin.addEventListener("submit", async (evento) => {
     }
 })
 
-// no se apagan pantallas: solo lleva el foco al otro form
 btnIrALogin.addEventListener("click", () => inpLoginUsername.focus())
 btnIrARegistro.addEventListener("click", () => inpRegistroUsername.focus())
 
@@ -294,9 +293,8 @@ btnIrARegistro.addEventListener("click", () => inpRegistroUsername.focus())
 //  PERFIL Y FOTO
 // =====================================================================
 const TIPOS_FOTO = ["image/jpeg", "image/png", "image/webp", "image/gif"]
-const LADO_FOTO = 256          // la foto se achica a 256x256 como máximo
+const LADO_FOTO = 256
 
-// Pinta nombre y foto en el menú
 function mostrarUsuario(usuario) {
     if (!usuario) {
         h1Bienvenida.textContent = "Welcome!"
@@ -311,7 +309,6 @@ function mostrarUsuario(usuario) {
     }
 }
 
-// Lee el archivo y lo convierte en data URL (texto base64)
 function leerComoDataURL(archivo) {
     return new Promise((resolve, reject) => {
         const lector = new FileReader()
@@ -338,7 +335,6 @@ function achicarImagen(dataURL) {
     })
 }
 
-// El botón "Change PFP" abre el selector de archivos
 btnCambiarFoto.addEventListener("click", () => inputFoto.click())
 
 inputFoto.addEventListener("change", async () => {
@@ -409,7 +405,6 @@ function pintarTabla(lista, cuerpo, esColeccion) {
     cuerpo.innerHTML = ""
     const columnas = esColeccion ? 4 : 5
 
-    // el back devuelve { mensaje } cuando la búsqueda no encuentra nada
     if (!Array.isArray(lista)) {
         cuerpo.innerHTML = `<tr><td colspan="${columnas}">${lista.mensaje}</td></tr>`
         return
@@ -514,8 +509,6 @@ function pintarEstrellasRating(valor) {
     })
 }
 
-// La llama main.js cuando termina la partida.
-// triviaId === null -> era de OTDB -> no se muestra (regla 2)
 export function mostrarRating(triviaId) {
     triviaARatear = triviaId
     pintarEstrellasRating(0)
@@ -560,7 +553,7 @@ btnSi.addEventListener("click", async () => {
 
     try {
         await sumarJugadaApi(id)
-        cargarTabla()   // para que al volver la tabla ya muestre el número nuevo
+        cargarTabla()
     } catch (error) {
         console.log(error.message)
     }
@@ -706,10 +699,6 @@ if (obtenerToken() && usuarioGuardado) {
         } catch (error) { }
     }
     refrescarUsuario()
-
-
-
-
 }
 
 cargarTodo()

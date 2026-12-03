@@ -37,7 +37,7 @@ export function mostrarPregunta(titulo, contenedor, pregunta, respuestas) {
             const texto = decodificar(respuestas[i]);
 
             input.value = texto;
-            input.name = contenedor.id;   // mismo name = grupo de radios, nos habíamos olvidado :)
+            input.name = contenedor.id;
             input.checked = false;
 
             label.querySelector("span").textContent = texto;
@@ -48,7 +48,6 @@ export function mostrarPregunta(titulo, contenedor, pregunta, respuestas) {
     });
 }
 
-//* muestra el puntaje: numero grande + "points" abajo
 function pintarPuntaje(el, puntos) {
     el.innerHTML = `<span class="numero">${puntos}</span><span class="texto">points</span>`;
 }
@@ -84,8 +83,7 @@ export function mostrarResultados(unJugador, contador0, contador1, contador2) {
     }
 };
 
-// generado con IA ^_^ (gracias claudia)
-//* genera los cuadraditos que flotan en el fondo de la pantalla
+// OBL1 generado con IA ^_^ (gracias claudia)
 const COLORES = [
     { color: "#e8892c", opacidad: 0.9 },
     { color: "#c46a2e", opacidad: 0.75 },
@@ -116,7 +114,7 @@ export function crearEstrellas(contenedor, cantidad = 40) {
     }
 }
 
-//* escala el contenido para que el diseño (1600x900) entre en cualquier pantalla de compu
+
 export function ajustarEscala() {
     const escala = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
     document.documentElement.style.setProperty("--escala", escala);

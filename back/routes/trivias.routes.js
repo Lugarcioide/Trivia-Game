@@ -3,10 +3,10 @@ import { listar, obtener, crear, borrar, votar, jugar } from "../controllers/tri
 
 const router = express.Router()
 
-router.get("/", listar)         // GET /trivias
-router.get("/:id", obtener)     // GET /trivias/:id
-router.post("/", crear)         // POST /trivias
-router.delete("/:id", borrar)   // DELETE /trivias/:id
+router.get("/", listar)
+router.get("/:id", obtener)
+router.post("/", crear)
+router.delete("/:id", borrar)
 router.put("/:id/rating", votar)
 router.put("/:id/jugada", jugar)
 

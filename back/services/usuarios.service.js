@@ -10,9 +10,8 @@ import {
 
 
 const TIPOS_PERMITIDOS = ["image/jpeg", "image/png", "image/webp", "image/gif"]
-const TAMANO_MAXIMO = 1024 * 1024 // ~1MB de texto
+const TAMANO_MAXIMO = 1024 * 1024
 
-// El mismo de siempre, desde la clase 8.
 function errorCon(status, mensaje) {
     const error = new Error(mensaje)
     error.status = status
@@ -35,7 +34,7 @@ function validar(datos) {
     const password = datos.password
     const foto = datos.foto
 
-    if (!username || username.trim()==="" || !password) {
+    if (!username || username.trim() === "" || !password) {
         throw errorCon(400, "Missing data: username and password")
     }
 
@@ -43,7 +42,7 @@ function validar(datos) {
         throw errorCon(400, "The password must have at least 6 characters")
     }
 
-    return { username: username.trim(), password: password, foto: foto || null}
+    return { username: username.trim(), password: password, foto: foto || null }
 }
 
 async function chequearUsernameLibre(username) {
@@ -60,14 +59,14 @@ async function chequearUsernameLibre(username) {
 // =====================================================================
 
 export async function registrarUsuario(datos) {
-    const limpios = validar(datos)              
-    await chequearUsernameLibre(limpios.username)    
+    const limpios = validar(datos)
+    await chequearUsernameLibre(limpios.username)
 
     const hash = await bcrypt.hash(limpios.password, VUELTAS)
 
     const guardado = await guardar({
         username: limpios.username,
-        password: hash,        
+        password: hash,
         foto: limpios.foto
     })
 
@@ -90,8 +89,6 @@ export async function loginUsuario(datos) {
         throw errorCon(401, "Username or password is incorrect")
     }
 
-    // bcrypt.compare vuelve a hashear lo que escribió el usuario y lo
-    // compara con el hash guardado. NO desencripta nada: no se puede.
     const coincide = await bcrypt.compare(datos.password, usuario.password)
 
     if (!coincide) {
@@ -99,11 +96,11 @@ export async function loginUsuario(datos) {
     }
 
     const token = jwt.sign(
-        { id: usuario._id },            // qué dice adentro
-        process.env.JWT_SECRET,         // con qué se firma (del .env)
-        { expiresIn: "2h" }             // cuánto dura
+        { id: usuario._id },
+        process.env.JWT_SECRET,
+        { expiresIn: "2h" }
     )
-    
+
     return {
         token: token,
         usuario: sinPassword(usuario)
@@ -128,7 +125,7 @@ export async function cambiarFoto(id, datos) {
         throw errorCon(400, "Missing the photo")
     }
 
-    const tipo = foto.slice(5, foto.indexOf(";"))   // lo que está entre "data:" y ";"
+    const tipo = foto.slice(5, foto.indexOf(";"))
     if (!foto.startsWith("data:image/") || !TIPOS_PERMITIDOS.includes(tipo)) {
         throw errorCon(400, "The photo must be a JPG, PNG, WEBP or GIF image")
     }

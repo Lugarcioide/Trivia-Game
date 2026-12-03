@@ -1,15 +1,12 @@
 import { buscarTodas, buscarPorId, guardar, eliminar, actualizar } from "../repositories/trivias.repository.js"
 import { buscarPorId as buscarUsuarioPorId } from "../repositories/usuarios.repository.js"
 
-// Un error normal, pero con un número adentro.
-// El controller lo va a leer para elegir el código.
 function errorCon(status, mensaje) {
     const error = new Error(mensaje)
     error.status = status
     return error
 }
 
-// LA regla de las trivias, escrita UNA vez.
 function validar(datos) {
     const category = datos.category
     const preguntas = datos.preguntas
@@ -47,7 +44,7 @@ function chequearQueSeaTuya(trivia, usuarioId) {
         throw errorCon(403, "That trivia is not yours")
     }
 }
-// Lo que se muestra en la tabla: la trivia con los datos de su autor
+
 async function filaDeLaTabla(trivia) {
     const autor = await buscarUsuarioPorId(trivia.usuario)
     return {
@@ -87,7 +84,7 @@ export async function listarTrivias(buscar, orden, usuarioId, soloMias) {
     } else if (orden === "jugadas-asc") {
         lista.sort((a, b) => a.vecesJugada - b.vecesJugada)
     } else if (orden === "oldest") {
-        lista.reverse()   // venía de la más nueva a la más vieja: la damos vuelta
+        lista.reverse()
     }
 
     return lista
@@ -107,7 +104,7 @@ export async function crearTrivia(datos, usuarioId) {
     if (!autor) {
         throw errorCon(404, "There's no user with id " + usuarioId)
     }
-    limpios.usuario = usuarioId // el autor es el usuario que crea la trivia
+    limpios.usuario = usuarioId
 
     return await guardar(limpios)
 }
@@ -118,8 +115,6 @@ export async function borrarTrivia(id, usuarioId) {
     return await eliminar(id)
 }
 
-// PUT /trivias/:id/rating
-// Si el usuario ya votó esta trivia, se pisa su voto. Si no, se agrega.
 export async function votarTrivia(id, usuarioId, datos) {
     const puntaje = Number(datos.puntaje)
 
@@ -127,12 +122,12 @@ export async function votarTrivia(id, usuarioId, datos) {
         throw errorCon(400, "The rating must be a whole number from 1 to 5")
     }
 
-    const trivia = await obtenerTrivia(id)   // si no existe, ya tira 404
+    const trivia = await obtenerTrivia(id)
 
     const votoAnterior = trivia.votos.find((v) => v.usuario.toString() === usuarioId)
 
     if (votoAnterior) {
-        votoAnterior.puntaje = puntaje                         // regla 4: se reescribe
+        votoAnterior.puntaje = puntaje
     } else {
         trivia.votos.push({ usuario: usuarioId, puntaje: puntaje })
     }
@@ -141,7 +136,7 @@ export async function votarTrivia(id, usuarioId, datos) {
     trivia.votos.forEach((v) => {
         suma += v.puntaje
     })
-    const promedio = Math.round((suma / trivia.votos.length) * 10) / 10   // 1 decimal
+    const promedio = Math.round((suma / trivia.votos.length) * 10) / 10
 
     await actualizar(id, { votos: trivia.votos, rating: promedio })
 
@@ -153,7 +148,7 @@ export async function votarTrivia(id, usuarioId, datos) {
 }
 
 export async function sumarJugada(id) {
-    const trivia = await obtenerTrivia(id)   // si no existe, tira 404
+    const trivia = await obtenerTrivia(id)
 
     trivia.vecesJugada++
 
